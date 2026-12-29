@@ -1,8 +1,6 @@
-// Konsistenter Backup-Snapshot der Datenbank.
-// Aufruf im Container:  docker exec dreicount npm run backup
 import fs from 'fs';
 import path from 'path';
-import db from '../db.js';
+import db from '../src/db.js';
 
 const dir = process.env.BACKUP_DIR || '/app/data/backups';
 const keep = Number(process.env.BACKUP_KEEP || 14);
@@ -13,7 +11,6 @@ const dest = path.join(dir, `dreicount-${stamp}.db`);
 
 await db.backup(dest);
 
-// Alte Backups aufräumen
 const files = fs.readdirSync(dir)
   .filter((f) => f.startsWith('dreicount-') && f.endsWith('.db'))
   .map((f) => ({ f, t: fs.statSync(path.join(dir, f)).mtimeMs }))

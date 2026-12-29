@@ -17,7 +17,8 @@ ENV NODE_ENV=production \
 WORKDIR /app
 
 COPY --from=builder /app/node_modules ./node_modules
-COPY server.js db.js package.json ./
+COPY server.js package.json ./
+COPY src ./src
 COPY public ./public
 COPY scripts ./scripts
 

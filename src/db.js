@@ -4,7 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'dreicount.db');
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'dreicount.db');
 
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
@@ -27,9 +27,6 @@ CREATE TABLE IF NOT EXISTS members (
   created_at   TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
--- Wiederverwendbarer Personen-Pool: einmal anlegen, in beliebig vielen
--- Abrechnungen auswählen. Mitglieder werden weiterhin als Namenskopie je
--- Abrechnung gespeichert; dieser Pool dient nur der Auswahl beim Anlegen.
 CREATE TABLE IF NOT EXISTS users (
   id         TEXT PRIMARY KEY,
   name       TEXT NOT NULL UNIQUE COLLATE NOCASE,
@@ -69,22 +66,13 @@ CREATE INDEX IF NOT EXISTS idx_shares_member     ON expense_shares(member_id);
 CREATE INDEX IF NOT EXISTS idx_payments_tricount ON payments(tricount_id);
 `);
 
-// Migration: Spalte closed_at ergänzen (NULL = offen, Zeitstempel = abgeschlossen).
-const tricountCols = db.prepare('PRAGMA table_info(tricounts)').all().map((c) => c.name);
-if (!tricountCols.includes('closed_at')) {
-  db.exec('ALTER TABLE tricounts ADD COLUMN closed_at TEXT');
+function addColumnIfMissing(table, column) {
+  const exists = db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === column);
+  if (!exists) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} TEXT`);
 }
 
-// Migration: Ausgaben-Sperre je Abrechnung.
-const tricountCols2 = db.prepare('PRAGMA table_info(tricounts)').all().map((c) => c.name);
-if (!tricountCols2.includes('expenses_locked_at')) {
-  db.exec('ALTER TABLE tricounts ADD COLUMN expenses_locked_at TEXT');
-}
-
-// Migration: PayPal-E-Mail je Mitglied.
-const memberCols = db.prepare('PRAGMA table_info(members)').all().map((c) => c.name);
-if (!memberCols.includes('paypal_email')) {
-  db.exec('ALTER TABLE members ADD COLUMN paypal_email TEXT');
-}
+addColumnIfMissing('tricounts', 'closed_at');
+addColumnIfMissing('tricounts', 'expenses_locked_at');
+addColumnIfMissing('members', 'paypal_email');
 
 export default db;

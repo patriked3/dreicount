@@ -1,33 +1,18 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0e1312" />
-  <title>Dreicount · Ausgaben fair teilen</title>
-  <meta name="description" content="Gruppenausgaben fair teilen - selbst gehostet." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5fbf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1512" media="(prefers-color-scheme: dark)">
+  <title>Dreicount</title>
+  <meta name="description" content="Gruppenausgaben fair teilen, selbst gehostet.">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/main.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a href="#/" class="brand">
-      <span class="brand-mark">÷</span>
-      <span class="brand-name">Dreicount</span>
-    </a>
-    <span class="brand-tag">Ausgaben fair teilen</span>
-    <a href="#/admin" class="admin-link" style="display:none">Admin</a>
-    <a href="/logout" class="logout">Abmelden</a>
-  </header>
-
-  <main id="app" class="app"></main>
-
-  <footer class="footer">
-    <span>Selbst gehostet · keine Konten, kein Tracking</span>
-  </footer>
-
-  <script src="/app.js"></script>
+  <div id="app"></div>
+  <div id="progress" class="progress" role="progressbar" hidden></div>
+  <div id="snackbar" class="snackbar" role="status"></div>
 </body>
 </html>

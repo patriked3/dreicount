@@ -6,7 +6,7 @@ mit möglichst wenigen Überweisungen. Kein Konto, kein Tracking, eine einzige
 SQLite-Datei als Datenbank.
 
 - **Backend:** Node.js + Express + SQLite (`better-sqlite3`)
-- **Frontend:** eine statische Seite (Vanilla JS), mobil-optimiert
+- **Frontend:** Vanilla JS (ES-Module, kein Build-Schritt) im Material-3-Design, hell/dunkel nach Systemeinstellung
 - **Sicherheit:** Passwort-Login (Session-Cookie, brute-force-begrenzt),
   Helmet (Security-Header + CSP), Rate-Limiting, Beträge in Cent
   (keine Rundungsfehler), unrat­bare 128-Bit-Links
@@ -34,7 +34,19 @@ SQLite-Datei als Datenbank.
 npm install
 npm start
 # -> http://127.0.0.1:3000
+npm test
 ```
+
+## Aufbau
+
+| Pfad | Inhalt |
+|---|---|
+| `server.js` | Startpunkt |
+| `src/bills.js`, `src/money.js` | Abrechnungen, Aufteilung und Ausgleich |
+| `src/auth.js`, `src/routes/` | Anmeldung und HTTP-Routen |
+| `src/db.js` | SQLite-Schema und Migrationen |
+| `public/js/` | Frontend, eine Datei je Ansicht unter `views/` |
+| `android/` | Android-App (WebView auf die Website) |
 
 ---
 
